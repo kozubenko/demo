@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demoproject-v1-deployment
+  labels:
+    app: demoproject
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demoproject
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: demoproject
+        version: v1
+    spec:
+      containers:
+      - name: demoproject-container
+        image: gcr.io/demoproject-kozubenko/demo:1.0.0
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+        ports:
+        - containerPort: 8080
