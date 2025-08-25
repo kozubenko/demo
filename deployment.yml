@@ -6,7 +6,7 @@ metadata:
     app: demoproject
     version: v1
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: demoproject
@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: demoproject-container
-        image: gcr.io/demoproject-kozubenko/demo:1.0.0
+        image: gcr.io/demoproject-kozubenko/demo:1.0.6
         resources:
           requests:
             cpu: "250m"

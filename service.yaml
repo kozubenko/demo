@@ -7,7 +7,7 @@ spec:
   externalTrafficPolicy: Cluster
   selector:
     app: demoproject
-    version: v1
+    version: v2
   ports:
   - protocol: TCP
     port: 80
